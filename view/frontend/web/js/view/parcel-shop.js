@@ -57,11 +57,15 @@ define([
                 this.errorMessage('');
             }, this);
 
-            quote.shippingAddress.subscribe(function(newVal) {
-                if (newVal.countryId) {
-                    this.shippingCountryId(newVal.countryId);
+            var updateShippingCountryId = function(address) {
+                if (address && address.countryId) {
+                    this.shippingCountryId(address.countryId);
                 }
-            }.bind(this));
+            }.bind(this);
+
+            // The address may already be restored before this component loads, so read it now as well
+            updateShippingCountryId(quote.shippingAddress());
+            quote.shippingAddress.subscribe(updateShippingCountryId);
 
             this.activeParcelShop.subscribe(this._onActiveParcelShop.bind(this));
             this.shippingPostcode.subscribe(this.updatePostcode.bind(this));
