@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Cache/etc/cache.xsd">
+    <type name="wexo_shipping_map_tiles" translate="label,description"
+          instance="Wexo\Shipping\Model\Cache\Type\MapTile">
+        <label>Shipping Map Tiles</label>
+        <description>OpenStreetMap tiles proxied for the parcel shop map in checkout.</description>
+    </type>
+</config>
